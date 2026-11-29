@@ -85,32 +85,25 @@ def depth_summary(data):
 def make_report(months, depths, audit, excluded):
     largest = int(months["Earthquakes"].max())
     leaders = months.loc[months["Earthquakes"] == largest, "Month"].tolist()
-    ranked_depths = depths.dropna(subset=["Average magnitude"]).sort_values(
-        "Average magnitude", ascending=False,
-    )
     lines = [
-        "EARTHQUAKE EXPLORER", "2025 worldwide earthquakes, magnitude 4.5 or higher (UTC)", "",
-        "Data checks:", *[f"  {name}: {value:,}" for name, value in audit.items()], "",
-        "Question 1: Which months had the most earthquakes?",
-        months.to_string(index=False),
-        f"Answer: {', '.join(leaders)} had the most, with {largest:,} earthquakes.", "",
-        "Question 2: How does average magnitude compare by depth?",
-        depths.to_string(index=False, float_format=lambda value: f"{value:.3f}", na_rep="N/A"),
+        "2025 earthquakes (magnitude 4.5+)",
+        f"Earthquakes counted: {audit['Earthquakes included']:,}", "",
+        "Earthquakes by month:",
     ]
-    if ranked_depths.empty:
-        lines.append("Answer: No usable depths were available for this comparison.")
-    else:
-        comparison = "; ".join(
-            f"{row['Depth group']}: {row['Average magnitude']:.3f}"
-            for _, row in ranked_depths.iterrows()
-        )
-        lines.append("Answer (highest mean first): " + comparison + ".")
+    for _, row in months.iterrows():
+        lines.append(f"{row['Month']}: {row['Earthquakes']:,}")
     lines.extend([
-        "", "Depth groups: shallow 0-70 km; intermediate >70-300 km; deep >300-700 km.",
-        f"Excluded from the depth comparison only: {excluded:,} missing or out-of-range depths.",
-        "Averages describe this catalog subset; they do not measure energy or predict earthquakes.",
-        "Catalog entries can be revised. These results use the included CSV snapshot.",
+        "", f"{', '.join(leaders)} had the most, with {largest:,} earthquakes.", "",
+        "Average magnitude by depth:",
     ])
+    for _, row in depths.iterrows():
+        average = row["Average magnitude"]
+        if pd.isna(average):
+            lines.append(f"{row['Depth group']}: no earthquakes")
+        else:
+            lines.append(f"{row['Depth group']}: {average:.2f} ({row['Earthquakes']:,} earthquakes)")
+    if excluded:
+        lines.append(f"Skipped {excluded:,} earthquakes without a usable depth.")
     return "\n".join(lines) + "\n"
 
 

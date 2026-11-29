@@ -1,37 +1,23 @@
-EARTHQUAKE EXPLORER
-2025 worldwide earthquakes, magnitude 4.5 or higher (UTC)
+2025 earthquakes (magnitude 4.5+)
+Earthquakes counted: 8,559
 
-Data checks:
-  Input rows: 8,559
-  Missing or invalid date/magnitude: 0
-  Outside the year, magnitude, or event type: 0
-  Repeated event IDs removed: 0
-  Earthquakes included: 8,559
+Earthquakes by month:
+January: 655
+February: 571
+March: 539
+April: 600
+May: 595
+June: 553
+July: 1,321
+August: 983
+September: 802
+October: 756
+November: 622
+December: 562
 
-Question 1: Which months had the most earthquakes?
-    Month  Earthquakes
-  January          655
- February          571
-    March          539
-    April          600
-      May          595
-     June          553
-     July         1321
-   August          983
-September          802
-  October          756
- November          622
- December          562
-Answer: July had the most, with 1,321 earthquakes.
+July had the most, with 1,321 earthquakes.
 
-Question 2: How does average magnitude compare by depth?
- Depth group  Earthquakes  Average magnitude
-     Shallow         6946              4.821
-Intermediate         1327              4.762
-        Deep          286              4.763
-Answer (highest mean first): Shallow: 4.821; Deep: 4.763; Intermediate: 4.762.
-
-Depth groups: shallow 0-70 km; intermediate >70-300 km; deep >300-700 km.
-Excluded from the depth comparison only: 0 missing or out-of-range depths.
-Averages describe this catalog subset; they do not measure energy or predict earthquakes.
-Catalog entries can be revised. These results use the included CSV snapshot.
+Average magnitude by depth:
+Shallow: 4.82 (6,946 earthquakes)
+Intermediate: 4.76 (1,327 earthquakes)
+Deep: 4.76 (286 earthquakes)
