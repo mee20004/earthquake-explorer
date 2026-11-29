@@ -4,7 +4,7 @@ Earthquake Explorer uses Python and Pandas to study worldwide earthquakes record
 
 My purpose is to learn how to clean a real dataset and use filtering, grouping, counts, and averages to answer specific questions. The program prints a report, saves two CSV summaries, and draws a chart of the monthly earthquake totals.
 
-Software Demo Video: Pending YouTube upload.
+[Software Demo Video](https://youtu.be/SNEWb2HvuZo)
 
 # Data Analysis Results
 
