@@ -1,0 +1,8 @@
+{
+  "source": "USGS Earthquake Catalog",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2026-01-01&minmagnitude=4.5&eventtype=earthquake&orderby=time-asc",
+  "retrieved_utc": "2026-11-29T00:48:20.869994+00:00",
+  "sha256": "62e54cbbdf8eda530d22ff9b1b26c6f5704c87dc6b4e21c89eb1014ba33934fa",
+  "rows": 8559,
+  "scope": "Worldwide earthquakes in 2025, magnitude >= 4.5; year filtered again in the analysis."
+}
